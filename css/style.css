@@ -1,0 +1,83 @@
+/* Mobile first: the base layout works without a media query. */
+:root {
+  color-scheme: light;
+  --page: #f5f5ef;
+  --ink: #17251e;
+  --muted: #43594c;
+  --line: #a3b0a5;
+  --accent: #305a3b;
+  --hero: #17251e;
+  --hero-ink: #f4f7ef;
+  --hero-accent: #c4e4a5;
+  --surface: #fff;
+  --figure-ink: #17251e;
+  --figure-border: #87978a;
+  --focus: #426a35;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.6 system-ui, sans-serif; }
+a { color: inherit; text-underline-offset: 0.25em; }
+a:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.skip-link { position: absolute; z-index: 1; top: 8px; left: 8px; transform: translateY(-180%); padding: 12px; background: var(--surface); color: var(--ink); }
+.skip-link:focus { transform: none; }
+header { background: var(--hero); color: var(--hero-ink); padding: 0 clamp(16px, 5vw, 80px); }
+header a:focus-visible { outline-color: var(--hero-accent); }
+.masthead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-block: 18px; border-bottom: 1px solid #829388; font-size: .78rem; font-weight: 700; letter-spacing: .08em; }
+.hero { padding-block: clamp(36px, 7vw, 100px); }
+.eyebrow, .section-heading > span, footer > span { font-size: .75rem; letter-spacing: .13em; font-weight: 700; }
+.eyebrow { color: var(--hero-accent); }
+h1 { margin: .2em 0; font-size: clamp(2.1rem, 7.6vw, 8rem); line-height: .95; letter-spacing: -.055em; font-weight: 900; overflow-wrap: break-word; }
+h1 span { color: var(--hero-accent); }
+.hero-note { font-size: clamp(1rem, 2vw, 1.35rem); }
+main { padding: clamp(16px, 4vw, 64px); }
+.intro { margin-bottom: 40px; }
+h2 { margin: 0 0 12px; font-size: clamp(1.45rem, 3.2vw, 2.5rem); letter-spacing: -.035em; line-height: 1.15; }
+.intro p { margin: 10px 0; color: var(--muted); }
+.section-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; border-top: 1px solid var(--line); padding-top: 18px; margin-bottom: 15px; }
+.section-heading > span { color: var(--accent); }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+figure { margin: 0; min-width: 0; overflow: hidden; background-color: var(--surface); color: var(--figure-ink); border: 2px solid var(--figure-border); border-radius: 10px; }
+figure img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: #26332e; }
+figcaption { display: grid; justify-items: center; align-content: center; gap: 3px; padding: 16px 10px; text-align: center; overflow-wrap: anywhere; }
+.number { font-size: .75rem; font-weight: 700; letter-spacing: .14em; }
+.caption-title { font-size: clamp(1rem, 1.8vw, 1.45rem); font-weight: 800; line-height: 1.2; }
+.caption-detail { font-size: .86rem; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; border-top: 1px solid var(--line); padding: 24px clamp(16px, 4vw, 64px); }
+footer a { font-weight: 700; }
+/* 1. Tablet: two columns, circular figures, last figure spans both. */
+@media screen and (min-width: 772px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  figure { border-radius: 50%; aspect-ratio: 1; display: grid; grid-template-rows: 58% 42%; }
+  figure img { height: 100%; aspect-ratio: auto; object-fit: contain; }
+  figcaption { align-content: start; padding: 12px 18% 0; }
+  figure:last-child { grid-column: 1 / -1; }
+}
+/* 2. Large screen: retain two columns, span every third item. */
+@media screen and (min-width: 992px) {
+  figure { border-radius: 0; aspect-ratio: auto; grid-template-rows: auto 1fr; }
+  figure img { height: auto; aspect-ratio: 4 / 3; object-fit: contain; }
+  figcaption { align-content: center; padding: 20px 16px; }
+  figure:last-child { grid-column: auto; }
+  figure:nth-child(3n) { grid-column: 1 / -1; }
+  figure:nth-child(3n) img { aspect-ratio: 16 / 9; }
+}
+/* 3. Respect the user's motion preference. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+/* 4. Respect the user's color preference; figures have black borders. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #111a16;
+    --ink: #f2f4ec;
+    --muted: #c3d0c6;
+    --line: #65796c;
+    --accent: #c4e4a5;
+    --surface: #27352e;
+    --figure-ink: #fff1ba;
+    --figure-border: #000;
+    --focus: #c4e4a5;
+  }
+}
